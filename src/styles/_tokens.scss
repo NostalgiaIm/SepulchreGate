@@ -1,0 +1,73 @@
+/* ========================================================================== */
+/* §1 主题色与运行时变量                                                    */
+/* ========================================================================== */
+
+$sg-black: #0d0d0d;
+$sg-stone: #1a1a2e;
+$sg-blood: #6b0f1a;
+$sg-gold: #c9a84c;
+$sg-bone: #e8e2d0;
+$sg-ash: #7d7873;
+
+:root {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  color: $sg-bone;
+  background: $sg-black;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --sg-black: #0d0d0d;
+  --sg-ink: #11100f;
+  --sg-stone: #1a1918;
+  --sg-panel: rgba(26, 24, 22, 0.84);
+  --sg-gold: #c9a84c;
+  --sg-gold-soft: rgba(201, 168, 76, 0.55);
+  --sg-bone: #e8e2d0;
+  --sg-ash: #8b8479;
+  --sg-muted: #5f5a53;
+  --sg-line: rgba(201, 168, 76, 0.15);
+  --sg-line-strong: rgba(201, 168, 76, 0.3);
+  --sg-glow: rgba(201, 168, 76, 0.1);
+  --sg-wine: #7c2430;
+  --sg-moon: #c5c2b7;
+  --sg-violet: #766184;
+  --sg-blue: #5c7d8b;
+  --sg-rose: #a76666;
+  --sg-font-display: 'Cinzel', 'Noto Serif SC', Georgia, serif;
+  --sg-font-body: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+}
+
+[data-theme='wine'] {
+  --sg-gold: #d28d75;
+  --sg-gold-soft: rgba(210, 141, 117, 0.55);
+  --sg-line: rgba(210, 141, 117, 0.17);
+  --sg-line-strong: rgba(210, 141, 117, 0.34);
+  --sg-glow: rgba(124, 36, 48, 0.18);
+  --sg-wine: #9b3545;
+}
+
+/* ========================================================================== */
+/* §2 Mixins：面板與裝飾角                                                   */
+/* ========================================================================== */
+
+@mixin sg-panel($surface: var(--sg-panel)) {
+  background: $surface;
+  border: 1px solid var(--sg-line);
+  box-shadow:
+    inset 0 0 34px rgba(0, 0, 0, 0.54),
+    0 0 0 1px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(20px);
+}
+
+@mixin sg-corner($size: 14px) {
+  &::before,
+  &::after {
+    position: absolute;
+    width: $size;
+    height: $size;
+    content: '';
+    pointer-events: none;
+  }
+}
