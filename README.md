@@ -4,10 +4,11 @@
 
 ### A Gothic Desktop Sanctuary for Windows
 
-An atmospheric workspace inspired by live tiles, with a customizable dark dock,
-desktop organization, and a carefully separated native system layer.
+An atmospheric desktop customization framework inspired by live tiles, with a
+customizable dark dock, desktop organization, and a carefully separated native
+system layer.
 
-[English](#english) · [简体中文](#简体中文)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
 <br />
 
@@ -20,29 +21,32 @@ desktop organization, and a carefully separated native system layer.
 </div>
 
 > [!NOTE]
-> SepulchreGate is an early-stage project. The gothic desktop interface is
-> available as a browser preview. Native taskbar customization and desktop
-> embedding are still under development.
+> SepulchreGate is currently a project framework and early-stage foundation.
+> The gothic desktop interface is available as a browser preview. Native
+> taskbar customization and desktop embedding are still under development.
 
-## English
+## Overview
 
-### Overview
-
-SepulchreGate is a gothic desktop customization project for Windows. Its goal
+SepulchreGate is a gothic desktop customization framework for Windows. Its goal
 is to bring the convenience of Windows 10-style live tiles together with a
 customizable dark dock and practical desktop organization.
+
+This repository currently provides the project framework, visual foundation,
+frontend interaction prototypes, and a Tauri/Rust integration boundary. It is
+not yet a complete desktop customization product.
 
 The project separates visual design from operating-system integration. Vue
 handles the interface, themes, and layout. Rust and Tauri provide a boundary
 for native Windows capabilities. System integration will be introduced as
 isolated, reversible modules.
 
-### Project status
+## Project status
 
 | Area | Status | Current scope |
 | --- | --- | --- |
+| Project framework | Foundation | Initial Vue, TypeScript, SCSS, Tauri, and Rust structure |
 | Desktop stage | Preview | Gothic dark canvas with a responsive tile layout |
-| Tiles | Preview | Search, selection, add and remove actions |
+| Tiles | Preview | Search, selection, add and remove interaction prototypes |
 | Desktop organization | Preview | Storage-box records that do not move original files |
 | Themes | Preview | Two runtime-switchable dark palettes |
 | Settings and dock | Preview | In-window settings panel and custom quick-launch dock |
@@ -54,7 +58,7 @@ The current preview stores tile, theme, and storage-box state in browser local
 storage. Native settings persistence, icon extraction, drag-to-grid editing,
 file scanning, taskbar effects, and WorkerW embedding are not implemented yet.
 
-### Technology
+## Technology
 
 - **Frontend:** Vue 3, TypeScript, Pinia, SCSS, and Vite
 - **Desktop shell:** Tauri 2 and Rust
@@ -62,15 +66,15 @@ file scanning, taskbar effects, and WorkerW embedding are not implemented yet.
 - **Visual direction:** Gothic architecture, stone-dark surfaces, restrained
   gold accents, and readable serif typography
 
-### Getting started
+## Getting started
 
-#### Requirements
+### Requirements
 
 - Node.js 20 or later and npm
 - Rust stable for the native Tauri application
 - Windows WebView2 and a supported C++ build toolchain for native builds
 
-#### Browser preview
+### Browser preview
 
 ```powershell
 npm install
@@ -80,19 +84,19 @@ npm run dev
 Open the local Vite URL printed in the terminal. Browser preview mode does not
 require launching the Tauri shell.
 
-#### Tauri desktop development
+### Tauri desktop development
 
 ```powershell
 npm run tauri dev
 ```
 
-#### Production frontend build
+### Production frontend build
 
 ```powershell
 npm run build
 ```
 
-### Repository layout
+## Repository layout
 
 ```text
 src/                         Vue stage, state, IPC wrappers, and SCSS themes
@@ -100,7 +104,7 @@ src-tauri/                   Tauri configuration and Rust native shell
 docs/ARCHITECTURE.md         Runtime boundaries and implementation roadmap
 ```
 
-### Design principles
+## Design principles
 
 - Keep visual decisions in the frontend and Windows API calls in Rust.
 - Use typed IPC for native commands and Tauri events for future system updates.
@@ -111,7 +115,7 @@ docs/ARCHITECTURE.md         Runtime boundaries and implementation roadmap
 - Make native visual changes optional and restore system state when the app
   exits.
 
-### Roadmap
+## Roadmap
 
 1. **P0 — Foundation:** Tauri stage window, Vue application, and typed IPC.
 2. **P1 — Visual system:** Gothic tokens, theme switching, and refined desktop
@@ -125,56 +129,15 @@ docs/ARCHITECTURE.md         Runtime boundaries and implementation roadmap
 See [the architecture notes](docs/ARCHITECTURE.md) for module boundaries and
 implementation details.
 
-### Contributing
+## Contributing
 
 Issues and pull requests are welcome. Please keep changes focused, follow the
 existing readable code style, and include validation steps when submitting a
 change.
 
-### License
+## License
 
 SepulchreGate is available under the [MIT License](LICENSE).
-
-## 简体中文
-
-### 项目简介
-
-SepulchreGate 是一个面向 Windows 的哥特风格桌面美化项目，目标是把
-Windows 10 风格磁贴的便利性、自定义暗色 Dock 和桌面收纳结合起来。
-
-项目将视觉界面与操作系统集成分层处理。Vue 负责界面、主题和布局，Rust
-与 Tauri 为原生 Windows 能力提供边界。系统集成功能会以独立、可恢复的
-模块逐步加入。
-
-### 当前状态
-
-- **桌面舞台预览：** 哥特暗色画布与响应式磁贴布局。
-- **磁贴预览：** 支持搜索、选中、添加和移除。
-- **桌面收纳预览：** 收纳盒记录不会移动原文件。
-- **主题预览：** 两套暗色配色可以即时切换。
-- **设置和 Dock 预览：** 窗口内设置面板与自定义快捷启动栏。
-- **Tauri 与 IPC 骨架：** 已配置透明主舞台窗口，并提供类型化 Rust 状态命令。
-- **原生任务栏美化和 WorkerW 嵌入：** 仍在规划中。
-
-当前预览把磁贴、主题和收纳盒状态保存在浏览器本地存储中。原生设置持久化、
-图标提取、栅格拖拽、文件扫描、任务栏材质和 WorkerW 嵌入尚未实现。
-
-### 快速开始
-
-```powershell
-npm install
-npm run dev
-```
-
-在终端显示的本地 Vite 地址打开浏览器即可预览。运行 Tauri 桌面开发版本：
-
-```powershell
-npm run tauri dev
-```
-
-### 许可证
-
-本项目使用 [MIT License](LICENSE)。
 
 ---
 
